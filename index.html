@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ali ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffd6e7,#ff8fb1);
+position:relative;
+}
+
+#hearts{
+position:fixed;
+inset:0;
+overflow:hidden;
+pointer-events:none;
+}
+
+.heart{
+position:absolute;
+bottom:-50px;
+opacity:0;
+animation:float linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:0;
+}
+15%{
+opacity:1;
+}
+80%{
+opacity:1;
+}
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+}
+
+.container{
+text-align:center;
+padding:20px;
+max-width:700px;
+z-index:5;
+}
+
+.bear{
+font-size:72px;
+animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-18px);}
+}
+
+h1{
+font-family:'Dancing Script',cursive;
+font-size:58px;
+color:white;
+margin-top:15px;
+text-shadow:0 4px 12px rgba(0,0,0,.2);
+}
+
+.subtitle{
+margin-top:15px;
+font-style:italic;
+font-size:24px;
+color:white;
+}
+
+.bottom{
+margin-top:35px;
+font-size:18px;
+color:white;
+}
+
+.buttonRow{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:40px;
+margin-top:40px;
+}
+
+#yesBtn{
+border:none;
+cursor:pointer;
+padding:18px 50px;
+font-size:24px;
+border-radius:999px;
+color:white;
+background:linear-gradient(45deg,#ff1744,#ff5c8d);
+box-shadow:0 0 20px rgba(255,0,90,.5);
+transition:.3s;
+}
+
+#yesBtn:hover{
+transform:scale(1.08);
+box-shadow:0 0 35px rgba(255,0,90,.9);
+}
+
+#noBtn{
+padding:13px 30px;
+font-size:18px;
+border-radius:999px;
+border:3px solid #ff1744;
+background:white;
+color:#ff1744;
+cursor:pointer;
+}
+
+#celebration{
+display:none;
+position:fixed;
+inset:0;
+background:linear-gradient(135deg,#ffb6d5,#ff5f9e);
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+color:white;
+overflow:hidden;
+z-index:100;
+}
+
+#celebration h2{
+font-size:80px;
+font-family:'Dancing Script',cursive;
+animation:pulse 1s infinite;
+}
+
+.spin{
+font-size:90px;
+margin:20px 0;
+animation:spin 3s linear infinite;
+}
+
+.message{
+font-size:30px;
+padding:0 20px;
+}
+
+@keyframes pulse{
+50%{transform:scale(1.1);}
+}
+
+@keyframes spin{
+100%{transform:rotate(360deg);}
+}
+
+.confetti{
+position:absolute;
+top:-30px;
+width:10px;
+height:18px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(120vh) rotate(720deg);
+opacity:0;
+}
+}
+
+@media(max-width:600px){
+
+h1{
+font-size:42px;
+}
+
+.subtitle{
+font-size:20px;
+}
+
+#yesBtn{
+padding:15px 35px;
+font-size:20px;
+}
+
+#noBtn{
+font-size:16px;
+padding:12px 26px;
+}
+
+#celebration h2{
+font-size:58px;
+}
+
+.message{
+font-size:22px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<div class="container" id="mainContent">
+
+<div class="bear">🧸</div>
+
+<h1>Will You Be My Valentine, Ali?</h1>
+
+<div class="subtitle">I Love You ❤️</div>
+
+<div class="bottom">
+Every love story is beautiful, but ours is my favourite ❤️
+</div>
+
+<div class="buttonRow">
+<button id="yesBtn">Yes ❤️</button>
+<button id="noBtn">No</button>
+</div>
+
+</div>
+
+<div id="celebration">
+
+<h2>Yayyyy!! ❤️</h2>
+
+<div class="spin">🥳💖</div>
+
+<div class="message">
+you are my Everything ❤️
+</div>
+
+</div>
+
+<script>
+
+const hearts=document.getElementById("hearts");
+let interval;
+
+function createHeart(){
+
+const h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(18+Math.random()*28)+"px";
+h.style.animationDuration=(5+Math.random()*6)+"s";
+
+hearts.appendChild(h);
+
+setTimeout(()=>h.remove(),11000);
+
+}
+
+interval=setInterval(createHeart,300);
+
+for(let i=0;i<15;i++){
+setTimeout(createHeart,i*150);
+}
+
+const no=document.getElementById("noBtn");
+const yes=document.getElementById("yesBtn");
+
+const texts=[
+"Nope, not an option!",
+"Try again!",
+"You sure about that?",
+"Not happening!",
+"Think again!"
+];
+
+let n=0;
+
+function moveButton(){
+
+alert(texts[n]);
+
+n=(n+1)%texts.length;
+
+const r=yes.getBoundingClientRect();
+
+let x,y;
+
+do{
+
+x=Math.random()*(window.innerWidth-no.offsetWidth);
+
+y=Math.random()*(window.innerHeight-no.offsetHeight);
+
+}while(
+
+x<r.right+80 &&
+x+no.offsetWidth>r.left-80 &&
+y<r.bottom+80 &&
+y+no.offsetHeight>r.top-80
+
+);
+
+no.style.position="fixed";
+no.style.left=x+"px";
+no.style.top=y+"px";
+
+}
+
+no.addEventListener("mouseenter",moveButton);
+no.addEventListener("click",moveButton);
+no.addEventListener("touchstart",function(e){
+e.preventDefault();
+moveButton();
+});
+
+yes.onclick=function(){
+
+document.getElementById("mainContent").style.display="none";
+
+clearInterval(interval);
+
+hearts.innerHTML="";
+
+document.getElementById("celebration").style.display="flex";
+
+confetti();
+
+};
+
+function confetti(){
+
+const colors=[
+"#ff1744",
+"#ff9800",
+"#ffeb3b",
+"#00e676",
+"#00b0ff",
+"#9c27b0",
+"#ffffff"
+];
+
+for(let i=0;i<120;i++){
+
+const c=document.createElement("div");
+
+c.className="confetti";
+
+c.style.left=Math.random()*100+"vw";
+
+c.style.background=colors[Math.floor(Math.random()*colors.length)];
+
+c.style.width=(6+Math.random()*10)+"px";
+
+c.style.height=(10+Math.random()*18)+"px";
+
+c.style.animationDuration=(2+Math.random()*3)+"s";
+
+document.getElementById("celebration").appendChild(c);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
